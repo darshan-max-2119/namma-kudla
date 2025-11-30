@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Namma Kudla — Travel Blog (Assignment)</title>
+  <meta name="description" content="Namma Kudla - travel stories, guides and tips about Kudla (Mangaluru)." />
+  <style>
+    /* ============== Variables ============== */
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --accent-dark:#0b8f8e;
+      --glass: rgba(255,255,255,0.8);
+      --max-width:1100px;
+      --radius:10px;
+      --shadow: 0 6px 18px rgba(15,23,42,0.08);
+      --gap:18px;
+    }
+
+    /* ============== Reset ============== */
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:Inter,ui-sans-serif,system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--text); background:linear-gradient(180deg, #f8fafc, var(--bg));}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:var(--max-width); margin:0 auto; padding:22px;}
+
+    /* ============== Header ============== */
+    header{background:transparent; position:sticky; top:0; z-index:40; padding:12px 0;}
+    .navwrap{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:48px; height:48px; border-radius:8px; background:linear-gradient(135deg,#06b6d4,#3b82f6); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:var(--shadow);
+    }
+    .brand h1{font-size:18px; margin:0;}
+    nav{display:flex; gap:12px; align-items:center;}
+    nav a{padding:8px 12px; border-radius:8px; font-weight:600; color:var(--muted);}
+    nav a.active{background:var(--card); color:var(--text); box-shadow:var(--shadow);}
+    .cta{background:var(--accent); color:#fff; padding:8px 12px; border-radius:8px; font-weight:700;}
+    /* mobile */
+    .hamburger{display:none; cursor:pointer; padding:8px}
+    .mobile-nav{display:none}
+
+    /* ============== Banner ============== */
+    .banner{background:linear-gradient(180deg, rgba(14,165,164,0.06), rgba(59,130,246,0.03)); border-radius:12px; padding:22px; display:flex; gap:22px; align-items:center; margin:18px 0; box-shadow:var(--shadow);}
+    .banner-left{flex:1}
+    .banner h2{margin:0; font-size:28px}
+    .banner p{color:var(--muted); margin:8px 0 0}
+    .banner-right{width:320px; min-width:220px; border-radius:10px; overflow:hidden; box-shadow:var(--shadow)}
+    .featured-img{height:160px; background-size:cover; background-position:center;}
+
+    /* ============== Grid ============== */
+    .grid{display:grid; grid-template-columns: 1fr 320px; gap:var(--gap); align-items:start;}
+    .card{background:var(--card); padding:16px; border-radius:12px; box-shadow:var(--shadow);}
+
+    /* posts list */
+    .posts{display:grid; grid-template-columns: repeat(2,1fr); gap:18px;}
+    .post-card{display:flex; gap:12px; border-radius:8px; overflow:hidden;}
+    .post-card img{width:160px; height:110px; object-fit:cover; flex-shrink:0;}
+    .post-body{padding:8px;}
+    .post-title{font-size:16px; margin:0 0 8px}
+    .meta{font-size:13px; color:var(--muted)}
+
+    /* sidebar */
+    .sidebar .section{margin-bottom:16px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{padding:6px 8px; background:#f1f5f9; border-radius:8px; font-size:13px; color:var(--muted)}
+    .search{display:flex; gap:8px; margin-bottom:12px}
+    .search input{flex:1; padding:8px 10px; border-radius:8px; border:1px solid #e6edf3; outline:none}
+    .search button{padding:8px 12px; background:var(--accent); color:#fff; border-radius:8px; border:none}
+
+    /* single post */
+    .post-hero{border-radius:12px; overflow:hidden; margin-bottom:12px}
+    .post-content img{max-height:360px; object-fit:cover}
+    .post-content p{line-height:1.65; color:var(--muted)}
+    .comment{border-top:1px dashed #eef2f7; padding-top:10px; margin-top:10px}
+
+    /* destinations */
+    .dest-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .dest-card{border-radius:10px; overflow:hidden}
+
+    /* guides */
+    .guide{display:flex; gap:12px; align-items:center}
+    .guide img{width:88px; height:88px; border-radius:12px; object-fit:cover}
+
+    /* dashboard */
+    .metrics{display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+    .metric{flex:1; min-width:160px; padding:14px; border-radius:10px}
+
+    /* footer */
+    footer{margin:22px 0 80px; color:var(--muted); text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .posts{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr; }
+      .dest-grid{grid-template-columns:repeat(2,1fr)}
+      .banner-right{display:none}
+    }
+    @media (max-width:640px){
+      .dest-grid{grid-template-columns:1fr}
+      .hamburger{display:block}
+      nav{display:none}
+      .mobile-nav{display:block; position:absolute; right:20px; top:68px; background:var(--card); padding:10px; border-radius:10px; box-shadow:var(--shadow)}
+    }
+
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="navwrap">
+      <div class="brand">
+        <div class="logo">NK</div>
+        <div>
+          <h1>Namma Kudla</h1>
+          <div style="font-size:13px;color:var(--muted)">Travel blog — Kudla / Mangaluru</div>
+        </div>
+      </div>
+
+      <nav id="mainNav">
+        <a href="#home" data-route="home" class="active">Home</a>
+        <a href="#blog" data-route="blog">Blog</a>
+        <a href="#destinations" data-route="destinations">Destinations</a>
+        <a href="#guides" data-route="guides">Guides</a>
+        <a href="#about" data-route="about">About</a>
+        <a href="#contact" data-route="contact">Contact</a>
+        <a href="#dashboard" data-route="dashboard" class="cta">Dashboard</a>
+      </nav>
+
+      <div class="hamburger" id="hamburger">☰</div>
+      <div id="mobileNav" class="mobile-nav" style="display:none;"></div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <!-- dynamic content injected here -->
+  </main>
+
+  <footer>
+    © <span id="year"></span> Namma Kudla — Built with ❤️ for assignment
+  </footer>
+
+<script>
+/* ============== Sample Data ============== */
+/* This demo stores posts/guides/subscribers/comments in localStorage.
+   Instructor can grade the front-end code; no backend required. */
+
+const samplePosts = [
+  {
+    id: 'p1',
+    title: 'Sunset at Panambur Beach: A Quiet Evening',
+    author: 'Anil Kumar',
+    authorId: 'g1',
+    date: '2025-11-15',
+    excerpt: 'Panambur Beach is the perfect spot to watch the sun dip into the Arabian Sea... ',
+    content: `<p>Panambur Beach is known for its wide sands and safe swimming zones. Walk along the shore, enjoy local snacks, and watch fishermen bring in the catch.</p>
+              <p>Tips: carry sunblock, reach before 5 PM, and try the local egg-bonda stalls!</p>`,
+    images: ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop'],
+    categories: ['Beaches','Relax'],
+    tags: ['sunset','beach','family'],
+    destination: 'Panambur',
+    lat: 12.9939,
+    lon: 74.7860
+  },
+  {
+    id: 'p2',
+    title: 'Street Food Tour: Taste of Kudla',
+    author: 'Meera Pai',
+    authorId: 'g2',
+    date: '2025-10-02',
+    excerpt: 'Kudla’s street food offers a delicious mix of coastal and Karnataka flavours.',
+    content: `<p>From neer dosa to keli dosa and local seafood—this tour covers must-try dishes in the old market.</p>
+              <p>Where to eat: Kudla market, Bunder area, and small roadside vendors near the port.</p>`,
+    images: ['https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop'],
+    categories: ['Food','Culture'],
+    tags: ['food','local','street'],
+    destination: 'Kadri',
+    lat: 13.0108,
+    lon: 74.7960
+  },
+  {
+    id: 'p3',
+    title: 'Hidden Gem: Pilikula Lake Walk',
+    author: 'Anil Kumar',
+    authorId: 'g1',
+    date: '2025-08-28',
+    excerpt: 'A calm lakeside walk with birds, boating and a peaceful vibe.',
+    content: `<p>Pilikula Biological Park area is a wonderful family day-out. Rent a paddle boat and explore the small islands, take photos of migratory birds.</p>`,
+    images: ['https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop'],
+    categories: ['Nature','Outdoors'],
+    tags: ['lake','walking','birds'],
+    destination: 'Pilikula',
+    lat: 13.0123,
+    lon: 74.9424
+  }
+];
+
+const sampleGuides = [
+  { id:'g1', name:'Anil Kumar', bio:'Local guide with 8 years experience touring Kudla. Loves beaches and food.', photo:'https://images.unsplash.com/photo-1549244902-0e9a3f8d1f6b?q=80&w=800&auto=format&fit=crop', expertise:['Beaches','Nature'], social:{insta:'#', twitter:'#'} },
+  { id:'g2', name:'Meera Pai', bio:'Food enthusiast and culture storyteller. Knows all the best street stalls.', photo:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop', expertise:['Food','Culture'], social:{insta:'#', twitter:'#'} }
+];
+
+/* Initialize localStorage if empty */
+function initStorage(){
+  if(!localStorage.getItem('nk_posts')){
+    localStorage.setItem('nk_posts', JSON.stringify(samplePosts));
+  }
+  if(!localStorage.getItem('nk_guides')){
+    localStorage.setItem('nk_guides', JSON.stringify(sampleGuides));
+  }
+  if(!localStorage.getItem('nk_comments')){
+    localStorage.setItem('nk_comments', JSON.stringify({})); // {postId: [{name, text, date}]}
+  }
+  if(!localStorage.getItem('nk_newsletter')){
+    localStorage.setItem('nk_newsletter', JSON.stringify([]));
+  }
+  if(!localStorage.getItem('nk_contacts')){
+    localStorage.setItem('nk_contacts', JSON.stringify([]));
+  }
+}
+initStorage();
+
+/* ============== Utilities ============== */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+function readPosts(){return JSON.parse(localStorage.getItem('nk_posts')||'[]')}
+function writePosts(posts){localStorage.setItem('nk_posts', JSON.stringify(posts))}
+function readGuides(){return JSON.parse(localStorage.getItem('nk_guides')||'[]')}
+function readComments(){return JSON.parse(localStorage.getItem('nk_comments')||'{}')}
+function writeComments(obj){localStorage.setItem('nk_comments', JSON.stringify(obj))}
+function readSubscribers(){return JSON.parse(localStorage.getItem('nk_newsletter')||'[]')}
+function writeSubscribers(arr){localStorage.setItem('nk_newsletter', JSON.stringify(arr))}
+function addContact(c){const arr=JSON.parse(localStorage.getItem('nk_contacts')||'[]'); arr.push(c); localStorage.setItem('nk_contacts', JSON.stringify(arr))}
+
+/* ============== Router ============== */
+const app = $('#app');
+const navLinks = $$('#mainNav a');
+
+function setActiveNav(route){
+  navLinks.forEach(a=> a.classList.toggle('active', a.dataset.route===route));
+}
+
+function router(){
+  const hash = location.hash.slice(1) || 'home';
+  const [route, param] = hash.split('-');
+  setActiveNav(route);
+  if(route === 'home') renderHome();
+  else if(route === 'blog') renderBlog();
+  else if(route === 'post') renderPost(param);
+  else if(route === 'destinations') renderDestinations();
+  else if(route === 'destination') renderDestination(param);
+  else if(route === 'guides') renderGuides();
+  else if(route === 'guide') renderGuide(param);
+  else if(route === 'about') renderAbout();
+  else if(route === 'contact') renderContact();
+  else if(route === 'dashboard') renderDashboard();
+  else renderHome();
+}
+
+/* ============== Rendering Helpers ============== */
+
+function createBannerHTML(featured){
+  return `
+    <section class="banner card">
+      <div class="banner-left">
+        <h2>Welcome to Namma Kudla — Explore the heart of the coast</h2>
+        <p>Discover hidden gems, local food, cultural stories and travel tips from people who know Kudla best.</p>
+        <div style="margin-top:12px;">
+          <a href="#blog" class="cta">Explore Blog</a>
+        </div>
+      </div>
+      <div class="banner-right">
+        <div class="featured-img" style="background-image:url('${featured.images[0]}')"></div>
+      </div>
+    </section>
+  `;
+}
+
+function makePostCard(post){
+  return `
+    <div class="post-card card" data-id="${post.id}">
+      <img src="${post.images[0] || ''}" alt="${post.title}">
+      <div class="post-body">
+        <h3 class="post-title"><a href="#post-${post.id}">${post.title}</a></h3>
+        <div class="meta">By <strong>${post.author}</strong> • ${post.date} • ${post.destination}</div>
+        <p style="color:var(--muted); margin-top:8px">${post.excerpt}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* ============== Pages ============== */
+
+function renderHome(){
+  const posts = readPosts();
+  const featured = posts[0] || {images:['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop']};
+  app.innerHTML = `
+    ${createBannerHTML(featured)}
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Recent Posts</h3>
+          <div id="recentPosts" class="posts" style="margin-top:12px;">
+            ${posts.map(p=> makePostCard(p)).join('')}
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <h3>Travel Stories — Share your memory</h3>
+          <p style="color:var(--muted)">Visitors can submit short stories (in this demo they are added to local storage).</p>
+          <form id="storyForm">
+            <input type="text" id="storyName" placeholder="Your name" required style="padding:8px;margin-bottom:8px;width:100%;border-radius:8px;border:1px solid #e6edf3">
+            <textarea id="storyText" placeholder="Tell your story..." required style="padding:8px;width:100%;height:90px;border-radius:8px;border:1px solid #e6edf3"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="cta" type="submit">Share Story</button>
+              <button type="button" id="clearStories" style="background:#f1f5f9;border-radius:8px;padding:8px">Clear</button>
+            </div>
+          </form>
+          <div id="storiesList" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card section">
+          <h4>Search</h4>
+          <div class="search">
+            <input id="searchInput" placeholder="Search posts, tags, destinations...">
+            <button id="searchBtn">Search</button>
+          </div>
+        </div>
+
+        <div class="card section">
+          <h4>Categories</h4>
+          <div class="tags" id="categoryList"></div>
+        </div>
+
+        <div class="card section">
+          <h4>Newsletter</h4>
+          <p style="color:var(--muted)">Subscribe for updates.</p>
+          <div style="display:flex;gap:8px">
+            <input id="newsletterEmail" placeholder="your@email.com" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6edf3">
+            <button id="subscribeBtn">Subscribe</button>
+          </div>
+          <div id="subStatus" style="margin-top:8px;color:var(--muted)"></div>
+        </div>
+      </aside>
+    </div>
+  `;
+
+  // populate categories
+  const postsData = readPosts();
+  const cats = Array.from(new Set(postsData.flatMap(p=>p.categories)));
+  $('#categoryList').innerHTML = cats.map(c=>`<div class="tag" data-cat="${c}">${c}</div>`).join('');
+
+  // event handlers
+  $('#searchBtn').onclick = () => {
+    const q = $('#searchInput').value.trim().toLowerCase();
+    location.hash = '#blog';
+    setTimeout(()=> {
+      const searchBox = $('#blogSearch');
+      if(searchBox) { searchBox.value = q; searchBox.dispatchEvent(new Event('input')); }
+    }, 50);
+  };
+  $('#subscribeBtn').onclick = () => {
+    const email = $('#newsletterEmail').value.trim();
+    if(!email) { $('#subStatus').textContent = 'Please enter an email.'; return; }
+    const subs = readSubscribers();
+    if(subs.includes(email)){ $('#subStatus').textContent = 'You are already subscribed.'; }
+    else { subs.push(email); writeSubscribers(subs); $('#subStatus').textContent = 'Subscribed — thank you!'; }
+  };
+
+  // story form store (simple)
+  const storiesKey = 'nk_stories';
+  $('#storyForm').onsubmit = (e) => {
+    e.preventDefault();
+    const name = $('#storyName').value.trim();
+    const txt = $('#storyText').value.trim();
+    if(!name || !txt) return;
+    const arr = JSON.parse(localStorage.getItem(storiesKey) || '[]');
+    arr.unshift({name, text:txt, date: new Date().toISOString().slice(0,10)});
+    localStorage.setItem(storiesKey, JSON.stringify(arr));
+    $('#storyName').value=''; $('#storyText').value='';
+    renderStories();
+  };
+  $('#clearStories').onclick = () => { localStorage.removeItem(storiesKey); renderStories(); };
+
+  function renderStories(){
+    const arr = JSON.parse(localStorage.getItem(storiesKey) || '[]');
+    $('#storiesList').innerHTML = arr.length ? arr.map(s=>`<div class="card" style="margin-bottom:8px"><strong>${s.name}</strong> <small style="color:var(--muted)">• ${s.date}</small><p style="margin:8px 0;color:var(--muted)">${s.text}</p></div>`).join('') : '<p style="color:var(--muted)">No stories yet — be the first!</p>';
+  }
+  renderStories();
+}
+
+/* Blog listing with search & filters */
+function renderBlog(){
+  const posts = readPosts();
+  app.innerHTML = `
+    <div class="card">
+      <h2>Blog</h2>
+      <p style="color:var(--muted)">Read detailed travel articles with images and tips.</p>
+
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <input id="blogSearch" placeholder="Search posts by title, tag or destination" style="flex:1;padding:8px;border-radius:8px;border:1px solid #e6edf3" />
+        <select id="filterCategory" style="padding:8px;border-radius:8px;border:1px solid #e6edf3">
+          <option value="">All categories</option>
+        </select>
+        <select id="filterDestination" style="padding:8px;border-radius:8px;border:1px solid #e6edf3">
+          <option value="">All destinations</option>
+        </select>
+      </div>
+
+      <div id="postsList" style="margin-top:12px" class="posts">
+        ${posts.map(p=> makePostCard(p)).join('')}
+      </div>
+    </div>
+  `;
+
+  // fill filters
+  const cats = Array.from(new Set(posts.flatMap(p=>p.categories)));
+  $('#filterCategory').innerHTML += cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+  const dests = Array.from(new Set(posts.map(p=>p.destination)));
+  $('#filterDestination').innerHTML += dests.map(d=>`<option value="${d}">${d}</option>`).join('');
+
+  function refreshList(){
+    const q = $('#blogSearch').value.trim().toLowerCase();
+    const cat = $('#filterCategory').value;
+    const dest = $('#filterDestination').value;
+    let filtered = posts.filter(p => {
+      if(cat && !p.categories.includes(cat)) return false;
+      if(dest && p.destination !== dest) return false;
+      if(!q) return true;
+      return p.title.toLowerCase().includes(q) || p.tags.join(' ').toLowerCase().includes(q) || (p.destination||'').toLowerCase().includes(q);
+    });
+    $('#postsList').innerHTML = filtered.map(p=> makePostCard(p)).join('') || '<p style="color:var(--muted)">No posts found.</p>';
+  }
+
+  $('#blogSearch').addEventListener('input', refreshList);
+  $('#filterCategory').addEventListener('change', refreshList);
+  $('#filterDestination').addEventListener('change', refreshList);
+
+  // clicking a post card uses link anchor
+}
+
+/* Single post view (postId) */
+function renderPost(id){
+  const posts = readPosts();
+  const post = posts.find(p=>p.id===id);
+  if(!post){ app.innerHTML = `<div class="card"><h3>Post not found</h3><a href="#blog">Back to blog</a></div>`; return; }
+
+  const comments = readComments()[post.id] || [];
+
+  app.innerHTML = `
+    <div>
+      <div class="card post-hero">
+        <img src="${post.images[0]}" alt="${post.title}" style="width:100%;height:360px;object-fit:cover">
+        <div style="padding:12px">
+          <h1 style="margin:0">${post.title}</h1>
+          <div class="meta" style="margin-top:8px">By <strong>${post.author}</strong> • ${post.date} • ${post.destination}</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="card post-content">
+            ${post.content}
+            <h4 style="margin-top:12px">Photos</h4>
+            <div style="display:flex;gap:8px;overflow:auto">${post.images.map(i=>`<img src="${i}" style="height:120px; border-radius:8px">`).join('')}</div>
+
+            <h4 style="margin-top:12px">Location</h4>
+            <!-- OpenStreetMap embed -->
+            <div style="border-radius:8px;overflow:hidden;margin-top:8px;height:260px">
+              <iframe width="100%" height="100%" frameborder="0" scrolling="no"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=${post.lon-0.03}%2C${post.lat-0.02}%2C${post.lon+0.03}%2C${post.lat+0.02}&layer=mapnik&marker=${post.lat}%2C${post.lon}">
+              </iframe>
+            </div>
+
+            <div style="margin-top:12px">
+              <h4>Comments (${comments.length})</h4>
+              <div id="commentsList">
+                ${comments.map(c=>`<div class="comment"><strong>${c.name}</strong> <small style="color:var(--muted)">• ${c.date}</small><p style="color:var(--muted)">${c.text}</p></div>`).join('') || '<p style="color:var(--muted)">No comments yet. Be the first!</p>'}
+              </div>
+
+              <form id="commentForm" style="margin-top:12px">
+                <input id="cname" placeholder="Your name" required style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:220px;margin-right:8px">
+                <input id="ctext" placeholder="Write a comment..." required style="padding:8px;border-radius:8px;border:1px solid #e6edf3;flex:1">
+                <button class="cta" style="margin-left:8px">Post</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card section">
+            <h4>About the author</h4>
+            <div style="display:flex;gap:8px;align-items:center">
+              <img src="${getGuidePhoto(post.authorId)}" style="width:64px;height:64px;border-radius:10px;object-fit:cover">
+              <div>
+                <strong>${post.author}</strong>
+                <div style="color:var(--muted);font-size:13px">Guide & Blogger</div>
+                <div style="margin-top:6px"><a href="#guide-${post.authorId}">View profile</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card section">
+            <h4>Related posts</h4>
+            ${readPosts().filter(p=>p.destination === post.destination && p.id !== post.id).map(p=>`<div style="margin-bottom:8px"><a href="#post-${p.id}">${p.title}</a></div>`).join('') || '<p style="color:var(--muted)">No related posts</p>'}
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+
+  // comment handling
+  $('#commentForm').onsubmit = (e) => {
+    e.preventDefault();
+    const name = $('#cname').value.trim();
+    const text = $('#ctext').value.trim();
+    if(!name || !text) return;
+    const all = readComments();
+    all[post.id] = all[post.id] || [];
+    all[post.id].push({name, text, date: new Date().toISOString().slice(0,10)});
+    writeComments(all);
+    // re-render post view
+    renderPost(post.id);
+  };
+}
+
+/* Get guide photo helper */
+function getGuidePhoto(gid){
+  const g = readGuides().find(x=>x.id===gid);
+  return g ? g.photo : 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop';
+}
+
+/* Destinations listing */
+function renderDestinations(){
+  const posts = readPosts();
+  const dests = Array.from(new Set(posts.map(p=>p.destination)));
+  app.innerHTML = `
+    <div class="card">
+      <h2>Destinations</h2>
+      <p style="color:var(--muted)">Discover places around Kudla with guides, tips and maps.</p>
+
+      <div style="margin-top:12px" class="dest-grid">
+        ${dests.map(d=>`<div class="card dest-card"><img src="${posts.find(p=>p.destination===d).images[0]}" alt="${d}" style="height:160px;object-fit:cover"><div style="padding:12px"><h3>${d}</h3><p style="color:var(--muted)">${posts.filter(p=>p.destination===d).length} posts • <a href="#destination-${encodeURIComponent(d)}">View guide</a></p></div></div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderDestination(destNameEncoded){
+  const destName = decodeURIComponent(destNameEncoded);
+  const posts = readPosts().filter(p => p.destination === destName);
+  if(posts.length===0){ app.innerHTML = `<div class="card"><h3>No info about ${destName}</h3></div>`; return; }
+  app.innerHTML = `
+    <div class="card">
+      <h2>${destName}</h2>
+      <p style="color:var(--muted)">${posts.length} posts about this place.</p>
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <div style="flex:1">
+          <div style="border-radius:10px;overflow:hidden;height:300px"><iframe width="100%" height="100%" frameborder="0" scrolling="no" src="https://www.openstreetmap.org/export/embed.html?bbox=${posts[0].lon-0.03}%2C${posts[0].lat-0.02}%2C${posts[0].lon+0.03}%2C${posts[0].lat+0.02}&layer=mapnik&marker=${posts[0].lat}%2C${posts[0].lon}"></iframe></div>
+          <h3 style="margin-top:12px">Travel Tips</h3>
+          <ul style="color:var(--muted)">
+            <li>Best time to visit: Oct–Feb</li>
+            <li>Local transport: rickshaw and shared autos</li>
+            <li>Must try: local seafood and neer dosa</li>
+          </ul>
+        </div>
+        <aside style="width:360px">
+          <div class="card">
+            <h4>Related posts</h4>
+            ${posts.map(p=>`<div style="margin-bottom:8px"><a href="#post-${p.id}">${p.title}</a></div>`).join('')}
+          </div>
+        </aside>
+      </div>
+    </div>
+  `;
+}
+
+/* Guides listing */
+function renderGuides(){
+  const guides = readGuides();
+  app.innerHTML = `
+    <div class="card">
+      <h2>Guides</h2>
+      <p style="color:var(--muted)">Meet local experts who can help you discover Kudla.</p>
+
+      <div style="margin-top:12px">
+        ${guides.map(g=>`<div class="card guide" style="margin-bottom:10px">
+          <img src="${g.photo}" alt="${g.name}">
+          <div style="flex:1">
+            <strong>${g.name}</strong>
+            <div style="color:var(--muted)">${g.bio}</div>
+            <div style="margin-top:8px"><a href="#guide-${g.id}">View profile</a></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderGuide(id){
+  const g = readGuides().find(x=>x.id===id);
+  if(!g) { app.innerHTML = `<div class="card"><h3>Guide not found</h3></div>`; return; }
+  const posts = readPosts().filter(p=>p.authorId===g.id);
+  app.innerHTML = `
+    <div class="card" style="display:flex;gap:12px;align-items:center">
+      <img src="${g.photo}" style="width:120px;height:120px;border-radius:12px;object-fit:cover">
+      <div>
+        <h2 style="margin:0">${g.name}</h2>
+        <div style="color:var(--muted)">${g.bio}</div>
+        <div style="margin-top:8px">Expertise: ${g.expertise.join(', ')}</div>
+        <div style="margin-top:10px"><a href="#contact" class="cta">Contact Guide</a></div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px" class="card">
+      <h3>${g.name}'s Posts</h3>
+      <div style="margin-top:12px">${posts.map(p=>`<div style="margin-bottom:8px"><a href="#post-${p.id}">${p.title}</a></div>`).join('') || '<p style="color:var(--muted)">No posts yet.</p>'}</div>
+      <h4 style="margin-top:12px">Reviews & Feedback</h4>
+      <p style="color:var(--muted)">Visitor reviews would appear here (in a full app these would be collected on the server).</p>
+      <form id="contactGuideForm" style="margin-top:8px">
+        <input id="gname" placeholder="Your name" required style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:220px;margin-right:8px">
+        <input id="gemail" placeholder="Email" required style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:220px">
+        <textarea id="gmsg" placeholder="Message for guide..." style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:100%;margin-top:8px"></textarea>
+        <div style="margin-top:8px"><button class="cta">Send Message</button></div>
+      </form>
+    </div>
+  `;
+
+  $('#contactGuideForm').onsubmit = (e)=> {
+    e.preventDefault();
+    const name = $('#gname').value.trim();
+    const email = $('#gemail').value.trim();
+    const msg = $('#gmsg').value.trim();
+    addContact({toGuide: g.id, name, email, msg, date: new Date().toISOString().slice(0,10)});
+    alert('Message sent to guide (stored locally).');
+    $('#gname').value=''; $('#gemail').value=''; $('#gmsg').value='';
+  };
+}
+
+/* About & Contact */
+function renderAbout(){
+  app.innerHTML = `
+    <div class="card">
+      <h2>About Namma Kudla</h2>
+      <p style="color:var(--muted)">Namma Kudla is a community travel blog showcasing the culture, beaches, food and people of Mangaluru (Kudla). This demo implements a front-end-only prototype suitable for the assignment.</p>
+      <h4>Goal</h4>
+      <p style="color:var(--muted)">Build a responsive, engaging travel website with blogging features, guide profiles and interactive content.</p>
+    </div>
+  `;
+}
+
+function renderContact(){
+  app.innerHTML = `
+    <div class="card">
+      <h2>Contact Us</h2>
+      <p style="color:var(--muted)">Send general queries or collaboration requests.</p>
+      <form id="contactForm" style="margin-top:12px">
+        <input id="name" placeholder="Your name" required style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:220px;margin-right:8px">
+        <input id="email" placeholder="Email" required style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:260px">
+        <textarea id="message" placeholder="Message" style="padding:8px;border-radius:8px;border:1px solid #e6edf3;width:100%;margin-top:8px;height:120px"></textarea>
+        <div style="margin-top:8px"><button class="cta">Send</button></div>
+      </form>
+    </div>
+  `;
+
+  $('#contactForm').onsubmit = (e)=> {
+    e.preventDefault();
+    const name = $('#name').value.trim();
+    const email = $('#email').value.trim();
+    const message = $('#message').value.trim();
+    addContact({name,email,message,date:new Date().toISOString().slice(0,10)});
+    alert('Thanks! Your message has been recorded (local demo).');
+    $('#name').value=''; $('#email').value=''; $('#message').value='';
+  };
+}
+
+/* Dashboard (simple overview) */
+function renderDashboard(){
+  const posts = readPosts();
+  const commentsObj = readComments();
+  const subscribers = readSubscribers();
+  // flatten comments
+  const totalComments = Object.values(commentsObj).flat().length;
+  const guides = readGuides();
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>Dashboard — Overview</h2>
+      <p style="color:var(--muted)">Metrics from local demo data (client-side).</p>
+
+      <div class="metrics" style="margin-top:12px">
+        <div class="metric card"><strong>Total posts</strong><div style="font-size:24px">${posts.length}</div></div>
+        <div class="metric card"><strong>Total guides</strong><div style="font-size:24px">${guides.length}</div></div>
+        <div class="metric card"><strong>Subscribers</strong><div style="font-size:24px">${subscribers.length}</div></div>
+        <div class="metric card"><strong>Comments</strong><div style="font-size:24px">${totalComments}</div></div>
+      </div>
+
+      <div class="card">
+        <h4>Posts by Destination</h4>
+        <canvas id="chart" width="800" height="220" style="width:100%;max-width:900px"></canvas>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h4>Recent activity</h4>
+        <div id="recentActivity" style="color:var(--muted)"></div>
+      </div>
+    </div>
+  `;
+
+  // draw simple bar chart on canvas (no external libs)
+  const ctx = document.getElementById('chart').getContext('2d');
+  const destCounts = {};
+  posts.forEach(p=> destCounts[p.destination] = (destCounts[p.destination] || 0) + 1);
+  const labels = Object.keys(destCounts);
+  const values = Object.values(destCounts);
+  drawBarChart(ctx, labels, values);
+
+  // recent activity from contacts and comments
+  const contacts = JSON.parse(localStorage.getItem('nk_contacts')||'[]').slice(-6).reverse();
+  const commentsFlat = Object.entries(commentsObj).flatMap(([postId,arr])=> arr.map(c=>({type:'comment',postId, ...c}))).slice(-6).reverse();
+  const recent = [...contacts.map(c=>({type:'contact',date:c.date, text:c.name})) , ...commentsFlat].slice(-6);
+  $('#recentActivity').innerHTML = recent.length ? recent.map(r=>`<div style="padding:8px 0;border-bottom:1px solid #f1f5f9"><strong style="display:block">${r.type==='contact' ? 'Contact' : 'Comment'}</strong><small style="color:var(--muted)">${r.date}</small></div>`).join('') : '<p style="color:var(--muted)">No recent activity</p>';
+}
+
+/* drawBarChart - very simple */
+function drawBarChart(ctx, labels, values){
+  // clear
+  ctx.clearRect(0,0,ctx.canvas.width, ctx.canvas.height);
+  const w = ctx.canvas.width;
+  const h = ctx.canvas.height;
+  const padding = 40;
+  const maxVal = Math.max(...values, 1);
+  const barW = (w - padding*2) / values.length * 0.7;
+  const gap = ((w - padding*2) / values.length) - barW;
+
+  // y-axis grid
+  ctx.fillStyle = '#111827';
+  ctx.font = '12px Inter, Arial';
+  ctx.textAlign = 'center';
+  values.forEach((v,i)=>{
+    const x = padding + i*(barW+gap) + barW/2;
+    const barH = (v / maxVal) * (h - padding*2);
+    ctx.fillStyle = '#0ea5a4';
+    ctx.fillRect(x - barW/2, h - padding - barH, barW, barH);
+    ctx.fillStyle = '#374151';
+    ctx.fillText(labels[i], x, h - padding + 16);
+    ctx.fillStyle = '#374151';
+    ctx.fillText(String(v), x, h - padding - barH - 6);
+  });
+}
+
+/* ============== Init & Events ============== */
+window.addEventListener('hashchange', router);
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  router();
+
+  // mobile nav toggle
+  $('#hamburger').onclick = () => {
+    const mobile = $('#mobileNav');
+    mobile.innerHTML = `
+      <a href="#home" style="display:block;padding:8px 0">Home</a>
+      <a href="#blog" style="display:block;padding:8px 0">Blog</a>
+      <a href="#destinations" style="display:block;padding:8px 0">Destinations</a>
+      <a href="#guides" style="display:block;padding:8px 0">Guides</a>
+      <a href="#about" style="display:block;padding:8px 0">About</a>
+      <a href="#contact" style="display:block;padding:8px 0">Contact</a>
+      <a href="#dashboard" style="display:block;padding:8px 0;color:var(--accent)">Dashboard</a>
+    `;
+    mobile.style.display = mobile.style.display === 'block' ? 'none' : 'block';
+  };
+});
+
+</script>
+</body>
+</html>
